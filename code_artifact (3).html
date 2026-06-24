@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Коммерческое предложение | Рост ресторанной группы, розницы и B2C</title>
+    <meta name="description" content="Интерактивное коммерческое предложение: стратегия роста ресторанных групп, розничных магазинов и B2C-сервисов (клубы, школы). Форматы, рынки, партнёрская сеть.">
+    
+    <!-- Подключение шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        base: '#0A0F14', // Мягкий темный фон
+                        surface: '#121A23', // Поверхности карточек
+                        teal: '#092420',
+                        emerald: '#00C885', // Яркий комфортный изумрудный
+                        'emerald-hover': '#00FFAA',
+                        'text-main': '#F8FAFC',
+                        'text-muted': '#94A3B8',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0A0F14;
+            color: #F8FAFC;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* Визуально комфортный фон с легким градиентом */
+        .ambient-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(0, 200, 133, 0.04), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(10, 36, 32, 0.5), transparent 25%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Стеклянные панели для контента */
+        .glass-panel {
+            background: rgba(18, 26, 35, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 1.25rem;
+            transition: all 0.3s ease;
+        }
+        .glass-panel:hover {
+            border-color: rgba(0, 200, 133, 0.4);
+            box-shadow: 0 10px 40px -10px rgba(0, 200, 133, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Кастомный Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0A0F14; }
+        ::-webkit-scrollbar-thumb { background: #121A23; border-radius: 4px; border: 1px solid rgba(255,255,255,0.05); }
+        ::-webkit-scrollbar-thumb:hover { background: #00C885; }
+        
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Яркие кнопки */
+        .glow-button {
+            position: relative;
+            background: linear-gradient(135deg, #00C885 0%, #009e69 100%);
+            box-shadow: 0 4px 15px rgba(0, 200, 133, 0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .glow-button::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #00FFAA 0%, #00C885 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+        .glow-button:hover::before { opacity: 1; }
+        .glow-button:hover {
+            box-shadow: 0 8px 25px rgba(0, 200, 133, 0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Анимации появления */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+
+        /* Экраны в экран */
+        .screen-section {
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 5rem; /* отступ для шапки */
+            padding-bottom: 3rem;
+        }
+
+        /* Табы */
+        .tab-btn { 
+            transition: all 0.3s ease; 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+            background: rgba(255, 255, 255, 0.03);
+            color: #cbd5e1;
+            border-left: 3px solid transparent; 
+        }
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+        }
+        .tab-btn.active { 
+            background: rgba(0, 200, 133, 0.15); 
+            border-color: rgba(0, 200, 133, 0.3);
+            border-left-color: #00C885; 
+            color: #ffffff; 
+            font-weight: 600; 
+            box-shadow: 0 4px 20px rgba(0, 200, 133, 0.1);
+        }
+
+        /* Аккордеоны */
+        .accordion-content {
+            max-height: 0; overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+        .accordion-content.expanded { max-height: 800px; padding-top: 1rem; padding-bottom: 1rem; }
+        .accordion-icon { transition: transform 0.3s ease; }
+        .accordion-btn.active .accordion-icon { transform: rotate(180deg); }
+    </style>
+</head>
+<body class="text-text-main font-sans selection:bg-emerald selection:text-base relative pb-20 md:pb-0">
+    <div class="ambient-bg"></div>
+
+    <nav class="fixed w-full z-50 bg-base/80 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <div class="flex-shrink-0 font-bold text-lg md:text-xl tracking-tight flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald to-teal flex items-center justify-center shadow-lg shadow-emerald/20">
+                        <span class="text-base font-black">AR</span>
+                    </div>
+                    Алёна Ребарбар
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-center space-x-6 text-sm font-medium text-text-muted">
+                        <a href="#tasks" class="hover:text-emerald transition-colors">Задачи</a>
+                        <a href="#methodology" class="hover:text-emerald transition-colors">Методология</a>
+                        <a href="#scenarios" class="hover:text-emerald transition-colors">Сценарии</a>
+                        <a href="#diagnostics" class="hover:text-emerald transition-colors">Диагностика</a>
+                        <a href="#franchise" class="hover:text-emerald transition-colors">Франшиза</a>
+                        <a href="#contact" class="glow-button px-5 py-2.5 rounded-lg text-white">Связаться</a>
+                    </div>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="p-2 text-text-muted hover:text-white">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-surface/95 backdrop-blur-xl border-b border-white/5 absolute w-full shadow-2xl">
+            <div class="px-4 py-4 space-y-2 text-center flex flex-col">
+                <a href="#tasks" class="block px-3 py-3 rounded-lg text-base font-medium text-text-muted hover:bg-white/5">Задачи</a>
+                <a href="#scenarios" class="block px-3 py-3 rounded-lg text-base font-medium text-text-muted hover:bg-white/5">Сценарии роста</a>
+                <a href="#diagnostics" class="block px-3 py-3 rounded-lg text-base font-medium text-text-muted hover:bg-white/5">Мини-диагностика</a>
+                <a href="#franchise" class="block px-3 py-3 rounded-lg text-base font-medium text-text-muted hover:bg-white/5">Франшиза и Партнёрство</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative z-10">
+        <section id="hero" class="screen-section px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-7 reveal active z-10">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald/40 bg-emerald/10 text-emerald text-sm font-semibold mb-8 backdrop-blur-md">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald"></span>
+                        </span>
+                        Project Partner | CEO Advisory
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] mb-6 text-white tracking-tight">
+                        Рост ресторанной группы, <span class="text-emerald">розничных магазинов</span> и B2C-сервисов
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl text-text-muted mb-10 leading-relaxed max-w-2xl font-light">
+                        Помогаю собственнику и CEO проверить потенциал, выбрать рабочие форматы, собрать финансовую модель, подготовить roadmap и сопровождать запуск <strong class="text-white font-medium">без потери экономики и управляемости</strong>. <br/><br/>
+                        <span class="text-sm border-l-2 border-emerald/50 pl-3 block text-slate-400">Специализация: рестораны, розничные сети и B2C (клубы, школы, центры для конечного потребителя).</span>
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#scenarios" class="glow-button text-white px-8 py-4 rounded-xl font-semibold text-center text-lg">
+                            Выбрать сценарий роста
+                        </a>
+                        <a href="#tasks" class="px-8 py-4 rounded-xl font-medium text-white border border-white/10 hover:bg-white/5 text-center transition-all">
+                            Какие задачи решаю
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 reveal active delay-200 mt-10 lg:mt-0">
+                    <div class="glass-panel p-6 sm:p-8 relative overflow-hidden">
+                        <div class="absolute -top-10 -right-10 w-40 h-40 bg-emerald/20 rounded-full blur-3xl"></div>
+                        <h3 class="text-xs uppercase tracking-widest text-emerald font-bold mb-6 border-b border-white/5 pb-4">Опыт в цифрах</h3>
+                        
+                        <div class="grid grid-cols-2 gap-y-8 gap-x-6">
+                            <div>
+                                <div class="text-3xl sm:text-4xl font-bold text-white mb-1 tracking-tight">20+ <span class="text-emerald text-xl">лет</span></div>
+                                <div class="text-xs text-text-muted uppercase tracking-wider font-medium">управления</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl sm:text-4xl font-bold text-white mb-1 tracking-tight">300+</div>
+                                <div class="text-xs text-text-muted uppercase tracking-wider font-medium">объектов</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl sm:text-4xl font-bold text-white mb-1 tracking-tight">€26M+</div>
+                                <div class="text-xs text-text-muted uppercase tracking-wider font-medium">годовые бюджеты</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl sm:text-4xl font-bold text-emerald mb-1 tracking-tight">25-30%</div>
+                                <div class="text-xs text-text-muted uppercase tracking-wider font-medium">снижение сроков</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tasks" class="screen-section px-4 sm:px-6 lg:px-8 border-t border-white/5 bg-surface/20">
+            <div class="max-w-7xl mx-auto w-full">
+                <div class="reveal mb-12 max-w-3xl">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">С какими задачами приходят</h2>
+                    <p class="text-base sm:text-lg text-text-muted">Когда ресторанная группа, розничная сеть или B2C-бизнес (клубы, школы, сервисы) хочет расти, но важно построить управляемую модель, а не ускорить хаос.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Cards -->
+                    <div class="glass-panel p-6 lg:p-8 reveal group">
+                        <h3 class="text-lg font-bold mb-3 text-white">Неясно куда и как расти</h3>
+                        <div class="h-0.5 w-8 bg-emerald/50 mb-4 group-hover:w-full transition-all duration-300"></div>
+                        <p class="text-text-muted text-sm mb-4">Разбираем рынки, форматы и приоритеты. Что масштабировать, а что оптимизировать.</p>
+                        <div class="text-xs font-medium text-emerald">Результат: Growth Readiness & Матрица гипотез</div>
+                    </div>
+
+                    <div class="glass-panel p-6 lg:p-8 reveal delay-100 group">
+                        <h3 class="text-lg font-bold mb-3 text-white">Выход за рубеж / СНГ</h3>
+                        <div class="h-0.5 w-8 bg-emerald/50 mb-4 group-hover:w-full transition-all duration-300"></div>
+                        <p class="text-text-muted text-sm mb-4">Проверка стран, модели входа (Direct, JV, Master), партнёров и экономики локализации.</p>
+                        <div class="text-xs font-medium text-emerald">Результат: Entry model & Financial model</div>
+                    </div>
+
+                    <div class="glass-panel p-6 lg:p-8 reveal delay-200 group border-emerald/30 shadow-[0_0_15px_rgba(0,200,133,0.05)]">
+                        <h3 class="text-lg font-bold mb-3 text-white">Франшиза / Партнёрская сеть</h3>
+                        <div class="h-0.5 w-8 bg-emerald/50 mb-4 group-hover:w-full transition-all duration-300"></div>
+                        <p class="text-text-muted text-sm mb-4">Проверка устойчивости и создание передаваемой бизнес-модели, а не просто "презентации".</p>
+                        <div class="text-xs font-medium text-emerald">Результат: Готовый франчайзинговый пакет</div>
+                    </div>
+
+                    <div class="glass-panel p-6 lg:p-8 reveal group">
+                        <h3 class="text-lg font-bold mb-3 text-white">Нестабильная экономика точек</h3>
+                        <div class="h-0.5 w-8 bg-emerald/50 mb-4 group-hover:w-full transition-all duration-300"></div>
+                        <p class="text-text-muted text-sm mb-4">Пересборка unit-экономики, CAPEX и операционной модели розницы или ресторана перед тиражированием.</p>
+                        <div class="text-xs font-medium text-emerald">Результат: Оптимизированная финмодель</div>
+                    </div>
+
+                    <div class="glass-panel p-6 lg:p-8 reveal delay-100 group">
+                        <h3 class="text-lg font-bold mb-3 text-white">Инвестиционный пакет</h3>
+                        <div class="h-0.5 w-8 bg-emerald/50 mb-4 group-hover:w-full transition-all duration-300"></div>
+                        <p class="text-text-muted text-sm mb-4">Финмодель, P&L, логика роста и KPI для привлечения локальных партнёров или фондов.</p>
+                        <div class="text-xs font-medium text-emerald">Результат: Investment Proposal & Cash Flow</div>
+                    </div>
+
+                    <div class="glass-panel p-6 lg:p-8 reveal delay-200 group">
+                        <h3 class="text-lg font-bold mb-3 text-white">Нужен не отчёт, а реализация</h3>
+                        <div class="h-0.5 w-8 bg-emerald/50 mb-4 group-hover:w-full transition-all duration-300"></div>
+                        <p class="text-text-muted text-sm mb-4">Roadmap, функции PMO, контроль девелопмента, бюджетов и сопровождение пилотных запусков.</p>
+                        <div class="text-xs font-medium text-emerald">Результат: Execution PMO & Запущенные объекты</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="methodology" class="screen-section px-4 sm:px-6 lg:px-8 border-t border-white/5 bg-gradient-to-b from-base to-surface/20">
+            <div class="max-w-7xl mx-auto w-full">
+                <div class="reveal mb-12 max-w-3xl">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">От идеи роста к реализации</h2>
+                    <p class="text-base sm:text-lg text-text-muted">Прозрачная методология перевода бизнес-амбиций в финансовую модель и управляемые работающие объекты.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 relative">
+                    <!-- Линия коннектора (десктоп) -->
+                    <div class="hidden lg:block absolute top-8 left-10 right-10 h-0.5 bg-white/10 z-0"></div>
+                    
+                    <div class="glass-panel p-6 relative z-10 reveal hover:-translate-y-2 transition-transform">
+                        <div class="w-10 h-10 rounded-full bg-surface border border-emerald/50 text-emerald flex items-center justify-center font-bold mb-4 shadow-[0_0_15px_rgba(0,200,133,0.2)]">1</div>
+                        <h3 class="text-white font-bold mb-2">Диагностика</h3>
+                        <p class="text-xs text-text-muted mb-4">Анализ текущей сети, форматов, экономики, стандартов и готовности команды.</p>
+                        <div class="text-[10px] font-bold uppercase text-emerald mt-auto">Growth Readiness</div>
+                    </div>
+
+                    <div class="glass-panel p-6 relative z-10 reveal delay-100 hover:-translate-y-2 transition-transform">
+                        <div class="w-10 h-10 rounded-full bg-surface border border-emerald/50 text-emerald flex items-center justify-center font-bold mb-4 shadow-[0_0_15px_rgba(0,200,133,0.2)]">2</div>
+                        <h3 class="text-white font-bold mb-2">Гипотезы</h3>
+                        <p class="text-xs text-text-muted mb-4">Рост в РФ, партнёрская сеть, СНГ или переформатирование продукта.</p>
+                        <div class="text-[10px] font-bold uppercase text-emerald mt-auto">Матрица гипотез</div>
+                    </div>
+
+                    <div class="glass-panel p-6 relative z-10 reveal delay-200 hover:-translate-y-2 transition-transform">
+                        <div class="w-10 h-10 rounded-full bg-surface border border-emerald/50 text-emerald flex items-center justify-center font-bold mb-4 shadow-[0_0_15px_rgba(0,200,133,0.2)]">3</div>
+                        <h3 class="text-white font-bold mb-2">Фин. модель</h3>
+                        <p class="text-xs text-text-muted mb-4">Unit-экономика, CAPEX-модель, P&L, cash flow, ROI и оценка чувствительности.</p>
+                        <div class="text-[10px] font-bold uppercase text-emerald mt-auto">Модель принятия решений</div>
+                    </div>
+
+                    <div class="glass-panel p-6 relative z-10 reveal delay-200 hover:-translate-y-2 transition-transform">
+                        <div class="w-10 h-10 rounded-full bg-surface border border-emerald/50 text-emerald flex items-center justify-center font-bold mb-4 shadow-[0_0_15px_rgba(0,200,133,0.2)]">4</div>
+                        <h3 class="text-white font-bold mb-2">Модель роста</h3>
+                        <p class="text-xs text-text-muted mb-4">Выбор формата: своя сеть, франшиза, JV, master-franchise или mixed.</p>
+                        <div class="text-[10px] font-bold uppercase text-emerald mt-auto">Scaling Blueprint</div>
+                    </div>
+
+                    <div class="glass-panel p-6 relative z-10 reveal delay-200 hover:-translate-y-2 transition-transform">
+                        <div class="w-10 h-10 rounded-full bg-emerald text-base flex items-center justify-center font-bold mb-4 shadow-[0_0_20px_rgba(0,200,133,0.4)]">5</div>
+                        <h3 class="text-white font-bold mb-2">Roadmap</h3>
+                        <p class="text-xs text-text-muted mb-4">Приоритеты, пилоты, KPI, бюджет, команда и контрольные точки.</p>
+                        <div class="text-[10px] font-bold uppercase text-emerald mt-auto">Execution Roadmap</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="scenarios" class="screen-section px-4 sm:px-6 lg:px-8 border-t border-white/5">
+            <div class="max-w-7xl mx-auto w-full">
+                
+                <div class="reveal mb-10 text-center lg:text-left">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">Интерактивные сценарии роста</h2>
+                    <p class="text-base sm:text-lg text-text-muted max-w-3xl lg:mx-0 mx-auto">Кликните на задачу, чтобы увидеть детализацию, логику анализа и ориентир бюджета.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 h-full">
+                    <!-- Навигация табов -->
+                    <div class="lg:col-span-4 flex flex-row lg:flex-col gap-3 overflow-x-auto lg:overflow-visible pb-4 lg:pb-0 hide-scrollbar snap-x">
+                        <button class="tab-btn active shrink-0 lg:shrink w-auto lg:w-full text-left px-5 py-4 rounded-xl lg:rounded-r-xl lg:rounded-l-none text-sm md:text-base snap-start" data-tab="0">Рост в России</button>
+                        <button class="tab-btn shrink-0 lg:shrink w-auto lg:w-full text-left px-5 py-4 rounded-xl lg:rounded-r-xl lg:rounded-l-none text-sm md:text-base snap-start" data-tab="1">Выход за рубеж</button>
+                        <button class="tab-btn shrink-0 lg:shrink w-auto lg:w-full text-left px-5 py-4 rounded-xl lg:rounded-r-xl lg:rounded-l-none text-sm md:text-base snap-start" data-tab="2">Франшиза / Партнёрство</button>
+                        <button class="tab-btn shrink-0 lg:shrink w-auto lg:w-full text-left px-5 py-4 rounded-xl lg:rounded-r-xl lg:rounded-l-none text-sm md:text-base snap-start" data-tab="3">Инвест. пакет</button>
+                        <button class="tab-btn shrink-0 lg:shrink w-auto lg:w-full text-left px-5 py-4 rounded-xl lg:rounded-r-xl lg:rounded-l-none text-sm md:text-base snap-start" data-tab="4">PMO / Реализация</button>
+                    </div>
+
+                    <!-- Контент табов -->
+                    <div class="lg:col-span-8">
+                        <div class="glass-panel p-6 sm:p-10 min-h-[450px] flex flex-col relative" id="scenario-content">
+                            <!-- JS инжект -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="diagnostics" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-white/5 relative bg-surface/10">
+            <div class="max-w-7xl mx-auto w-full relative z-10">
+                <div class="reveal mb-12 text-center max-w-3xl mx-auto">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">Насколько бизнес готов к масштабированию?</h2>
+                    <p class="text-base sm:text-lg text-text-muted">Ответьте на 10 коротких вопросов, чтобы понять, готов ли фундамент вашего бизнеса к тиражированию или сначала нужно доработать внутренние процессы.</p>
+                </div>
+
+                <form id="growth-quiz" class="reveal delay-100 max-w-3xl mx-auto">
+                    <!-- Progress Bar -->
+                    <div class="mb-6">
+                        <div class="flex justify-between items-end text-sm mb-3 font-medium">
+                            <span id="quiz-progress-text" class="text-white">Вопрос 1 из 10</span>
+                            <span class="text-emerald text-xs uppercase tracking-widest">Аудит готовности</span>
+                        </div>
+                        <div class="w-full bg-surface border border-white/5 rounded-full h-1.5 overflow-hidden">
+                            <div id="quiz-progress-bar" class="bg-gradient-to-r from-emerald to-teal h-full transition-all duration-500 ease-out" style="width: 10%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Контейнер карточек (фиксированная минимальная высота для предотвращения прыжков) -->
+                    <div class="relative min-h-[320px] sm:min-h-[220px] w-full" id="quiz-steps-container">
+                        
+                        <!-- Вопрос 1 -->
+                        <div class="quiz-step absolute top-0 left-0 w-full glass-panel p-6 sm:p-10 transition-all duration-500 opacity-100 translate-x-0 z-10 pointer-events-auto" data-step="1">
+                            <h4 class="text-white text-lg sm:text-xl font-medium mb-6 sm:mb-8">1. Есть ли стабильная unit-экономика по текущим точкам?</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer group"><input type="radio" name="q1" value="0" class="peer sr-only" required><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-white/5 peer-checked:bg-white/10 peer-checked:text-white peer-checked:border-white/30 transition-all">Нет</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q1" value="5" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/10 peer-checked:bg-emerald/20 peer-checked:text-emerald peer-checked:border-emerald/50 transition-all">Частично</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q1" value="10" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/20 peer-checked:bg-emerald peer-checked:text-white peer-checked:border-emerald transition-all shadow-[0_0_15px_rgba(0,200,133,0)] peer-checked:shadow-[0_0_15px_rgba(0,200,133,0.3)]">Да</div></label>
+                            </div>
+                        </div>
+
+                        <!-- Вопрос 2 -->
+                        <div class="quiz-step absolute top-0 left-0 w-full glass-panel p-6 sm:p-10 transition-all duration-500 opacity-0 translate-x-12 z-0 pointer-events-none" data-step="2">
+                            <h4 class="text-white text-lg sm:text-xl font-medium mb-6 sm:mb-8">2. Есть ли стандартизированный процесс открытия?</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer group"><input type="radio" name="q2" value="0" class="peer sr-only" required><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-white/5 peer-checked:bg-white/10 peer-checked:text-white peer-checked:border-white/30 transition-all">Нет</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q2" value="5" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/10 peer-checked:bg-emerald/20 peer-checked:text-emerald peer-checked:border-emerald/50 transition-all">Частично</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q2" value="10" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/20 peer-checked:bg-emerald peer-checked:text-white peer-checked:border-emerald transition-all shadow-[0_0_15px_rgba(0,200,133,0)] peer-checked:shadow-[0_0_15px_rgba(0,200,133,0.3)]">Да</div></label>
+                            </div>
+                        </div>
+
+                        <!-- Вопрос 3 -->
+                        <div class="quiz-step absolute top-0 left-0 w-full glass-panel p-6 sm:p-10 transition-all duration-500 opacity-0 translate-x-12 z-0 pointer-events-none" data-step="3">
+                            <h4 class="text-white text-lg sm:text-xl font-medium mb-6 sm:mb-8">3. Есть ли форматбук / требования к помещениям?</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer group"><input type="radio" name="q3" value="0" class="peer sr-only" required><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-white/5 peer-checked:bg-white/10 peer-checked:text-white peer-checked:border-white/30 transition-all">Нет</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q3" value="5" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/10 peer-checked:bg-emerald/20 peer-checked:text-emerald peer-checked:border-emerald/50 transition-all">Частично</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q3" value="10" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/20 peer-checked:bg-emerald peer-checked:text-white peer-checked:border-emerald transition-all shadow-[0_0_15px_rgba(0,200,133,0)] peer-checked:shadow-[0_0_15px_rgba(0,200,133,0.3)]">Да</div></label>
+                            </div>
+                        </div>
+
+                        <!-- Вопрос 4 -->
+                        <div class="quiz-step absolute top-0 left-0 w-full glass-panel p-6 sm:p-10 transition-all duration-500 opacity-0 translate-x-12 z-0 pointer-events-none" data-step="4">
+                            <h4 class="text-white text-lg sm:text-xl font-medium mb-6 sm:mb-8">4. Есть ли обучающая система для команды и партнёров?</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer group"><input type="radio" name="q4" value="0" class="peer sr-only" required><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-white/5 peer-checked:bg-white/10 peer-checked:text-white peer-checked:border-white/30 transition-all">Нет</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q4" value="5" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/10 peer-checked:bg-emerald/20 peer-checked:text-emerald peer-checked:border-emerald/50 transition-all">Частично</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q4" value="10" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/20 peer-checked:bg-emerald peer-checked:text-white peer-checked:border-emerald transition-all shadow-[0_0_15px_rgba(0,200,133,0)] peer-checked:shadow-[0_0_15px_rgba(0,200,133,0.3)]">Да</div></label>
+                            </div>
+                        </div>
+
+                        <!-- Вопрос 5 -->
+                        <div class="quiz-step absolute top-0 left-0 w-full glass-panel p-6 sm:p-10 transition-all duration-500 opacity-0 translate-x-12 z-0 pointer-events-none" data-step="5">
+                            <h4 class="text-white text-lg sm:text-xl font-medium mb-6 sm:mb-8">5. Есть ли управляемый supply chain (цепочка поставок)?</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer group"><input type="radio" name="q5" value="0" class="peer sr-only" required><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-white/5 peer-checked:bg-white/10 peer-checked:text-white peer-checked:border-white/30 transition-all">Нет</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q5" value="5" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/10 peer-checked:bg-emerald/20 peer-checked:text-emerald peer-checked:border-emerald/50 transition-all">Частично</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q5" value="10" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/20 peer-checked:bg-emerald peer-checked:text-white peer-checked:border-emerald transition-all shadow-[0_0_15px_rgba(0,200,133,0)] peer-checked:shadow-[0_0_15px_rgba(0,200,133,0.3)]">Да</div></label>
+                            </div>
+                        </div>
+
+                        <!-- Вопрос 6 -->
+                        <div class="quiz-step absolute top-0 left-0 w-full glass-panel p-6 sm:p-10 transition-all duration-500 opacity-0 translate-x-12 z-0 pointer-events-none" data-step="6">
+                            <h4 class="text-white text-lg sm:text-xl font-medium mb-6 sm:mb-8">6. Есть ли финансовая модель по разным форматам?</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer group"><input type="radio" name="q6" value="0" class="peer sr-only" required><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-white/5 peer-checked:bg-white/10 peer-checked:text-white peer-checked:border-white/30 transition-all">Нет</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q6" value="5" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/10 peer-checked:bg-emerald/20 peer-checked:text-emerald peer-checked:border-emerald/50 transition-all">Частично</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q6" value="10" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/20 peer-checked:bg-emerald peer-checked:text-white peer-checked:border-emerald transition-all shadow-[0_0_15px_rgba(0,200,133,0)] peer-checked:shadow-[0_0_15px_rgba(0,200,133,0.3)]">Да</div></label>
+                            </div>
+                        </div>
+
+                        <!-- Вопрос 7 -->
+                        <div class="quiz-step absolute top-0 left-0 w-full glass-panel p-6 sm:p-10 transition-all duration-500 opacity-0 translate-x-12 z-0 pointer-events-none" data-step="7">
+                            <h4 class="text-white text-lg sm:text-xl font-medium mb-6 sm:mb-8">7. Есть ли понятный портрет партнёра / франчайзи?</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer group"><input type="radio" name="q7" value="0" class="peer sr-only" required><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-white/5 peer-checked:bg-white/10 peer-checked:text-white peer-checked:border-white/30 transition-all">Нет</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q7" value="5" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/10 peer-checked:bg-emerald/20 peer-checked:text-emerald peer-checked:border-emerald/50 transition-all">Частично</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q7" value="10" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/20 peer-checked:bg-emerald peer-checked:text-white peer-checked:border-emerald transition-all shadow-[0_0_15px_rgba(0,200,133,0)] peer-checked:shadow-[0_0_15px_rgba(0,200,133,0.3)]">Да</div></label>
+                            </div>
+                        </div>
+
+                        <!-- Вопрос 8 -->
+                        <div class="quiz-step absolute top-0 left-0 w-full glass-panel p-6 sm:p-10 transition-all duration-500 opacity-0 translate-x-12 z-0 pointer-events-none" data-step="8">
+                            <h4 class="text-white text-lg sm:text-xl font-medium mb-6 sm:mb-8">8. Есть ли команда поддержки сети (отдельная от точек)?</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer group"><input type="radio" name="q8" value="0" class="peer sr-only" required><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-white/5 peer-checked:bg-white/10 peer-checked:text-white peer-checked:border-white/30 transition-all">Нет</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q8" value="5" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/10 peer-checked:bg-emerald/20 peer-checked:text-emerald peer-checked:border-emerald/50 transition-all">Частично</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q8" value="10" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/20 peer-checked:bg-emerald peer-checked:text-white peer-checked:border-emerald transition-all shadow-[0_0_15px_rgba(0,200,133,0)] peer-checked:shadow-[0_0_15px_rgba(0,200,133,0.3)]">Да</div></label>
+                            </div>
+                        </div>
+
+                        <!-- Вопрос 9 -->
+                        <div class="quiz-step absolute top-0 left-0 w-full glass-panel p-6 sm:p-10 transition-all duration-500 opacity-0 translate-x-12 z-0 pointer-events-none" data-step="9">
+                            <h4 class="text-white text-lg sm:text-xl font-medium mb-6 sm:mb-8">9. Есть ли KPI и dashboard контроля качества и финансов?</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer group"><input type="radio" name="q9" value="0" class="peer sr-only" required><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-white/5 peer-checked:bg-white/10 peer-checked:text-white peer-checked:border-white/30 transition-all">Нет</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q9" value="5" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/10 peer-checked:bg-emerald/20 peer-checked:text-emerald peer-checked:border-emerald/50 transition-all">Частично</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q9" value="10" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/20 peer-checked:bg-emerald peer-checked:text-white peer-checked:border-emerald transition-all shadow-[0_0_15px_rgba(0,200,133,0)] peer-checked:shadow-[0_0_15px_rgba(0,200,133,0.3)]">Да</div></label>
+                            </div>
+                        </div>
+
+                        <!-- Вопрос 10 -->
+                        <div class="quiz-step absolute top-0 left-0 w-full glass-panel p-6 sm:p-10 transition-all duration-500 opacity-0 translate-x-12 z-0 pointer-events-none" data-step="10">
+                            <h4 class="text-white text-lg sm:text-xl font-medium mb-6 sm:mb-8">10. Может ли качество повторяться без ручного контроля собственника?</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer group"><input type="radio" name="q10" value="0" class="peer sr-only" required><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-white/5 peer-checked:bg-white/10 peer-checked:text-white peer-checked:border-white/30 transition-all">Нет</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q10" value="5" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/10 peer-checked:bg-emerald/20 peer-checked:text-emerald peer-checked:border-emerald/50 transition-all">Частично</div></label>
+                                <label class="cursor-pointer group"><input type="radio" name="q10" value="10" class="peer sr-only"><div class="text-center py-4 px-4 text-sm font-medium rounded-xl border border-white/10 text-text-muted group-hover:bg-emerald/20 peer-checked:bg-emerald peer-checked:text-white peer-checked:border-emerald transition-all shadow-[0_0_15px_rgba(0,200,133,0)] peer-checked:shadow-[0_0_15px_rgba(0,200,133,0.3)]">Да</div></label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Навигация квиза -->
+                    <div class="flex justify-between items-center mt-6">
+                        <button type="button" id="quiz-prev-btn" class="hidden px-6 py-3 text-sm text-text-muted hover:text-white transition-colors">← Назад</button>
+                        <div class="ml-auto flex gap-3">
+                            <button type="button" id="quiz-next-btn" class="hidden px-8 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-xl transition-all font-medium">Далее →</button>
+                            <button type="submit" id="quiz-submit-btn" class="hidden px-8 py-3 glow-button rounded-xl text-white font-bold shadow-lg transition-all">Узнать результат</button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Блок результата квиза -->
+                <div id="quiz-result-block" class="hidden max-w-3xl mx-auto mt-8 reveal">
+                    <div class="glass-panel p-8 text-center border-emerald/50 shadow-[0_0_30px_rgba(0,200,133,0.15)] relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald to-teal"></div>
+                        <div class="text-sm uppercase tracking-widest text-text-muted mb-2">Ваш результат: <span id="quiz-score-val" class="text-white font-bold"></span> / 100 баллов</div>
+                        <h3 id="quiz-verdict" class="text-2xl sm:text-3xl font-bold mb-4">...</h3>
+                        <p id="quiz-desc" class="text-text-muted mb-8 max-w-2xl mx-auto">...</p>
+                        
+                        <a href="#contact" class="inline-block px-8 py-4 bg-white/5 border border-white/10 hover:bg-emerald/10 hover:border-emerald/50 text-white rounded-xl transition-all font-medium">
+                            Обсудить диагностику роста
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="franchise" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-white/5 bg-gradient-to-b from-teal/20 to-base relative">
+            <div class="max-w-7xl mx-auto relative z-10">
+                <div class="reveal mb-12 text-center max-w-4xl mx-auto">
+                    <div class="inline-block border border-emerald text-emerald px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6">Отдельный сильный продукт</div>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-6">Франшиза как управляемая система</h2>
+                    <p class="text-base text-text-muted leading-relaxed">
+                        Франчайзинг — это не продажа красивой презентации, а передача воспроизводимой бизнес-модели. Сначала проверяется устойчивость, собирается экономика двух сторон, операционный контур и руководство, и только затем запускаются пилотные партнёры. Подходит для ресторанов, розничных магазинов и B2C-сервисов (школы, клубы).
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                    
+                    <!-- Левая колонка: Описание модулей -->
+                    <div class="lg:col-span-7 space-y-6 reveal">
+                        
+                        <!-- Блок 1: Аудиты -->
+                        <div class="glass-panel p-6 border-l-4 border-l-white/10 hover:border-l-emerald/50 transition-colors">
+                            <h3 class="text-xl font-bold text-white mb-4">1. Аудит готовности (Обязательный старт)</h3>
+                            <div class="space-y-3">
+                                <div class="bg-surface/60 p-4 rounded-xl border border-white/5 flex justify-between items-center gap-4">
+                                    <div>
+                                        <div class="text-white font-medium">Franchise Pre-Screen</div>
+                                        <div class="text-xs text-text-muted mt-1">Быстрая оценка потенциала (3-5 дней)</div>
+                                    </div>
+                                    <div class="text-emerald font-bold shrink-0">50 000 ₽</div>
+                                </div>
+                                
+                                <div class="bg-emerald/5 p-4 rounded-xl border border-emerald/30 relative">
+                                    <div class="absolute -top-2.5 right-4 bg-emerald text-base text-[10px] font-bold px-3 py-1 rounded-full shadow-lg">Recommended</div>
+                                    <div class="flex justify-between items-center gap-4">
+                                        <div>
+                                            <div class="text-white font-medium">Franchise Readiness Audit</div>
+                                            <div class="text-xs text-text-muted mt-1">Анализ модели, экономики и процессов (10 дней). Вывод: Go / No-Go.</div>
+                                        </div>
+                                        <div class="text-emerald font-bold shrink-0">180 000 ₽</div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-surface/60 p-4 rounded-xl border border-white/5 flex justify-between items-center gap-4">
+                                    <div>
+                                        <div class="text-white font-medium">Deep Franchise Audit</div>
+                                        <div class="text-xs text-text-muted mt-1">Для мультиформатных / сложных сетей (15-20 дней)</div>
+                                    </div>
+                                    <div class="text-emerald font-bold shrink-0">350 000 ₽</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Блок 2: Упаковка (Аккордеоны) -->
+                        <div class="glass-panel p-6 border-l-4 border-l-emerald">
+                            <h3 class="text-xl font-bold text-white mb-2">2. Упаковка (Franchise Packaging)</h3>
+                            <p class="text-sm text-text-muted mb-6">Создание управляемого пакета (2-4 месяца). Исключение блоков нарушает систему.</p>
+                            
+                            <div class="space-y-2">
+                                <div class="border border-white/10 rounded-lg overflow-hidden bg-surface/30">
+                                    <button class="accordion-btn w-full px-5 py-4 flex justify-between items-center hover:bg-white/5 transition">
+                                        <span class="text-white text-sm font-semibold">Две финансовые модели (Ф-зи и Ф-зор)</span>
+                                        <svg class="accordion-icon w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                    </button>
+                                    <div class="accordion-content px-5 text-sm text-text-muted border-t border-white/5">
+                                        <ul class="list-disc pl-5 space-y-2 mb-2">
+                                            <li><strong class="text-white">Модель франчайзи:</strong> CAPEX, OPEX, royalty, EBITDA, payback, чувствительность.</li>
+                                            <li><strong class="text-white">Модель франчайзора:</strong> Экономика УК, entry fee, support fee, расходы на поддержку, breakeven направления.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="border border-white/10 rounded-lg overflow-hidden bg-surface/30">
+                                    <button class="accordion-btn w-full px-5 py-4 flex justify-between items-center hover:bg-white/5 transition">
+                                        <span class="text-white text-sm font-semibold">Стратегия, ДКК и Brand Guidelines</span>
+                                        <svg class="accordion-icon w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                    </button>
+                                    <div class="accordion-content px-5 text-sm text-text-muted border-t border-white/5">
+                                        <ul class="list-disc pl-5 space-y-2 mb-2">
+                                            <li><strong class="text-white">Контурная стратегия:</strong> логика rollout, приоритеты, риски, decision gates.</li>
+                                            <li><strong class="text-white">Структура ДКК:</strong> логика прав, платежи, стандарты (без фин. юр. регистрации).</li>
+                                            <li><strong class="text-white">Brand Guidelines:</strong> позиционирование, правила использования бренда франчайзи.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="border border-white/10 rounded-lg overflow-hidden bg-surface/30">
+                                    <button class="accordion-btn w-full px-5 py-4 flex justify-between items-center hover:bg-white/5 transition">
+                                        <span class="text-white text-sm font-semibold">Playbook запуска и Операционное руководство</span>
+                                        <svg class="accordion-icon w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                    </button>
+                                    <div class="accordion-content px-5 text-sm text-text-muted border-t border-white/5">
+                                        <ul class="list-disc pl-5 space-y-2 mb-2">
+                                            <li><strong class="text-white">Launch Playbook:</strong> этапы открытия, pre-opening checklist, зоны ответственности.</li>
+                                            <li><strong class="text-white">Operations Manual:</strong> стандарты работы, требования к рознице/сервису/персоналу, контроль качества.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Блок 3: Стратегия и Поддержка -->
+                        <div class="glass-panel p-6 border-l-4 border-l-white/10 hover:border-l-emerald/50 transition-colors">
+                            <h3 class="text-xl font-bold text-white mb-4">3. Экспансия РФ и Запуск Пилота</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="bg-surface/60 p-4 rounded-xl border border-white/5 flex flex-col">
+                                    <div class="text-white text-sm font-bold mb-1">Стратегия РФ (до 5 городов)</div>
+                                    <div class="text-xs text-text-muted mb-4">Контурная или расширенная с city scoring.</div>
+                                    <div class="text-emerald font-bold text-sm mt-auto">500k – 850k ₽</div>
+                                </div>
+                                <div class="bg-surface/60 p-4 rounded-xl border border-white/5 flex flex-col">
+                                    <div class="text-white text-sm font-bold mb-1">Pilot Launch Support</div>
+                                    <div class="text-xs text-text-muted mb-4">PMO первых франчайзи, корректировка пакета.</div>
+                                    <div class="text-emerald font-bold text-sm mt-auto">от 450k ₽ / мес</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Правая колонка: Калькулятор -->
+                    <div class="lg:col-span-5 reveal delay-200">
+                        <div class="glass-panel p-6 sm:p-8 sticky top-24 border border-emerald/30 shadow-[0_0_40px_rgba(0,200,133,0.1)]">
+                            <h3 class="text-2xl font-bold text-white mb-2 flex items-center gap-3">
+                                <svg class="w-6 h-6 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                                Калькулятор упаковки
+                            </h3>
+                            <p class="text-xs text-text-muted mb-6">Расчет ориентировочный. Финальная стоимость формируется после аудита и зависит от состояния процессов и розничной/сервисной модели.</p>
+                            
+                            <form id="franchise-calc" class="space-y-6">
+                                <!-- Возраст -->
+                                <div>
+                                    <label class="block text-sm font-medium text-white mb-2">1. Возраст бизнеса</label>
+                                    <div class="flex bg-surface/50 p-1 rounded-lg border border-white/10">
+                                        <label class="flex-1 text-center py-2 rounded-md cursor-pointer transition-colors has-[:checked]:bg-emerald/20 has-[:checked]:text-emerald text-sm text-text-muted hover:text-white">
+                                            <input type="radio" name="calc-age" value=">2" checked class="hidden"> Более 2 лет
+                                        </label>
+                                        <label class="flex-1 text-center py-2 rounded-md cursor-pointer transition-colors has-[:checked]:bg-emerald/20 has-[:checked]:text-emerald text-sm text-text-muted hover:text-white">
+                                            <input type="radio" name="calc-age" value="<2" class="hidden"> Менее 2 лет
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Тип -->
+                                <div>
+                                    <label class="block text-sm font-medium text-white mb-2">2. Тип бизнеса</label>
+                                    <select id="calc-type" class="w-full bg-surface border border-white/10 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald transition-colors appearance-none cursor-pointer">
+                                        <option value="b2c">B2C-сервис / Розничный магазин</option>
+                                        <option value="rest">Ресторан / кафе / бар</option>
+                                        <option value="dark">Кухня / dark kitchen</option>
+                                        <option value="complex">Сложный / мультиформатный бизнес</option>
+                                        <option value="other">Другое</option>
+                                    </select>
+                                </div>
+
+                                <!-- Аудит -->
+                                <div>
+                                    <label class="block text-sm font-medium text-white mb-2">3. Предварительный аудит</label>
+                                    <select id="calc-pre" class="w-full bg-surface border border-white/10 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald transition-colors appearance-none cursor-pointer">
+                                        <option value="180000">Readiness Audit (+180 000 ₽) [Rec]</option>
+                                        <option value="50000">Pre-Screen (+50 000 ₽)</option>
+                                        <option value="350000">Deep Audit (+350 000 ₽)</option>
+                                    </select>
+                                </div>
+
+                                <!-- Стратегия -->
+                                <div>
+                                    <label class="block text-sm font-medium text-white mb-2">4. Стратегия по РФ (до 5 городов)</label>
+                                    <select id="calc-strategy" class="w-full bg-surface border border-white/10 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald transition-colors appearance-none cursor-pointer">
+                                        <option value="0">Не нужна сейчас</option>
+                                        <option value="500000">Контурная (+500 000 ₽)</option>
+                                        <option value="850000">Расширенная (+850 000 ₽)</option>
+                                    </select>
+                                </div>
+
+                                <!-- Адаптация -->
+                                <div class="bg-surface/30 p-4 rounded-lg border border-white/5">
+                                    <label class="block text-sm font-medium text-white mb-1">5. Адаптация ваших материалов</label>
+                                    <p class="text-[10px] text-text-muted mb-3">Лёгкая адаптация: +50k за блок. Существенная переработка рассчитывается отдельно (100k-150k).</p>
+                                    <div class="grid grid-cols-2 gap-2 text-xs text-text-muted">
+                                        <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" class="calc-materials accent-emerald" value="50000"> Брендбук</label>
+                                        <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" class="calc-materials accent-emerald" value="50000"> Регламенты</label>
+                                        <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" class="calc-materials accent-emerald" value="50000"> Финмодель</label>
+                                        <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" class="calc-materials accent-emerald" value="50000"> Договоры</label>
+                                        <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" class="calc-materials accent-emerald" value="50000"> Playbook</label>
+                                        <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" class="calc-materials accent-emerald" value="50000"> Инструкции</label>
+                                    </div>
+                                </div>
+
+                                <!-- Итог -->
+                                <div class="pt-2">
+                                    <div class="text-sm text-text-muted mb-1">Ориентир бюджета (Упаковка + Допы):</div>
+                                    <div id="calc-total" class="text-3xl font-black text-emerald tracking-tight drop-shadow-[0_0_10px_rgba(0,200,133,0.3)]">...</div>
+                                </div>
+                                
+                                <a href="#contact" class="flex justify-center items-center w-full glow-button text-white text-base font-bold py-4 rounded-xl mt-4">
+                                    Обсудить создание франшизы
+                                </a>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="screen-section px-4 sm:px-6 lg:px-8 border-t border-white/5 relative overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-4xl bg-emerald/10 rounded-full blur-[120px] pointer-events-none"></div>
+            
+            <div class="max-w-3xl mx-auto w-full relative z-10">
+                <div class="glass-panel p-6 sm:p-12 reveal">
+                    <div class="text-center mb-10">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Стратегическая сессия</h2>
+                        <p class="text-text-muted text-sm sm:text-base">Определим запрос, уровень готовности к росту розницы или B2C-сервиса и оптимальный формат работы.</p>
+                    </div>
+
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm text-text-muted mb-2">Имя</label>
+                                <input type="text" required class="w-full bg-surface/80 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-emerald transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-text-muted mb-2">Компания / Сеть</label>
+                                <input type="text" required class="w-full bg-surface/80 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-emerald transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm text-text-muted mb-2">Email или Телефон</label>
+                            <input type="text" required class="w-full bg-surface/80 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-emerald transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm text-text-muted mb-2">Что актуально сейчас?</label>
+                            <select class="w-full bg-surface/80 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-emerald transition-colors appearance-none cursor-pointer">
+                                <option>Рост в России (Розница / Сервисы / Рестораны)</option>
+                                <option>Выход за рубеж</option>
+                                <option>Упаковка франшизы / Аудит</option>
+                                <option>Финмодель / Инвестиционный пакет</option>
+                                <option>Сопровождение (PMO)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="w-full glow-button text-white font-bold py-4 rounded-xl text-lg mt-6">
+                            Отправить запрос
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#05080A] border-t border-white/5 py-10 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-text-muted text-sm text-center md:text-left">
+                <div class="font-bold text-white text-base mb-1">Алёна Ребарбар</div>
+                <div>Project Partner | CEO Advisory</div>
+            </div>
+            
+            <div class="flex gap-6 text-sm font-medium">
+                <a href="tel:+79218975801" class="text-emerald hover:text-white transition-colors">+7 921 897 58 01</a>
+                <a href="mailto:alonarbr@gmail.com" class="text-emerald hover:text-white transition-colors">alonarbr@gmail.com</a>
+                <a href="#" class="text-emerald hover:text-white transition-colors">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="md:hidden fixed bottom-4 left-4 right-4 z-50">
+        <a href="#contact" class="flex justify-center items-center w-full glow-button text-white text-base font-bold py-3.5 rounded-xl shadow-[0_10px_20px_rgba(0,0,0,0.5)]">
+            Обсудить проект
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Mobile Menu
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Нативный Smooth Scroll для всех кнопок-якорей
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        
+                        // Закрываем мобильное меню при клике
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+
+            // Scenarios Data (JS Tabs)
+            const scenarios = [
+                {
+                    title: 'Рост в России',
+                    desc: 'Анализ потенциала масштабирования по городам РФ для розницы, сервисов и ресторанов.',
+                    what: 'Рынки, партнёров, формат, CAPEX, логистику, риски.',
+                    out: 'Russia Expansion Strategy, Financial Model, Roadmap.',
+                    format: 'Growth Strategy Sprint',
+                    time: '4–6 недель',
+                    price: '1.5M – 2.8M ₽'
+                },
+                {
+                    title: 'Выход за рубеж',
+                    desc: 'Понять, какие рынки реально подходят для выхода и как не потерять экономику на локализации.',
+                    what: 'Модель входа (master, JV, direct), локализацию продукта, supply chain.',
+                    out: 'Country short-list, entry model, risk map, financial model.',
+                    format: 'International Case',
+                    time: '6–10 недель',
+                    price: '2.5M – 5.5M ₽'
+                },
+                {
+                    isFranchise: true,
+                    title: 'Франшиза / Партнёрство',
+                    desc: 'Не просто презентация, а создание передаваемой и управляемой бизнес-модели для розничной сети или сервиса.'
+                },
+                {
+                    title: 'Инвестиционный пакет',
+                    desc: 'Подготовка финансовой модели и бизнес-кейса для партнеров или фондов.',
+                    what: 'Unit-экономика, CAPEX, P&L, cash flow, payback, EBITDA.',
+                    out: 'Инвест. модель принятия решений, Презентация.',
+                    format: 'Спец. проект',
+                    time: '3–5 недель',
+                    price: 'от 1.2M ₽'
+                },
+                {
+                    title: 'Сопровождение реализации',
+                    desc: 'Стратегический PMO. Контроль бюджета, сроков и качества запуска.',
+                    what: 'Roadmap, девелопмент, финансы, команду.',
+                    out: 'Управляемый запуск в срок и бюджет.',
+                    format: 'Retainer / PMO',
+                    time: 'Ежемесячно',
+                    price: 'от 650k ₽ / мес'
+                }
+            ];
+
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const contentContainer = document.getElementById('scenario-content');
+
+            function renderTab(index) {
+                const s = scenarios[index];
+                
+                if (s.isFranchise) {
+                    contentContainer.innerHTML = `
+                        <div class="animate-fade-in flex flex-col h-full">
+                            <h3 class="text-2xl font-bold text-white mb-2">${s.title}</h3>
+                            <p class="text-sm text-text-muted mb-6">${s.desc}</p>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                                <div class="bg-surface/50 p-4 rounded-xl border border-white/5 hover:border-emerald/30 transition-colors">
+                                    <div class="text-emerald text-sm font-bold mb-1">1. Pre-Screen & Audits</div>
+                                    <div class="text-xs text-text-muted">От 50k до 350k ₽. Обязательная проверка устойчивости перед тиражированием.</div>
+                                </div>
+                                <div class="bg-surface/50 p-4 rounded-xl border border-emerald/20 hover:border-emerald/50 transition-colors">
+                                    <div class="text-emerald text-sm font-bold mb-1">2. Полная упаковка</div>
+                                    <div class="text-xs text-text-muted">От 1.8M ₽. Финмодели, ДКК, Playbook, Руководство по операциям.</div>
+                                </div>
+                            </div>
+                            <a href="#franchise" class="mt-auto w-full inline-block text-center border border-emerald/30 text-emerald hover:bg-emerald/10 px-4 py-3 rounded-xl transition-all text-sm font-bold">
+                                Перейти к деталям и умному калькулятору
+                            </a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                contentContainer.innerHTML = `
+                    <div class="animate-fade-in flex flex-col h-full">
+                        <h3 class="text-2xl font-bold text-white mb-4">${s.title}</h3>
+                        <p class="text-sm text-text-muted mb-6"><strong class="text-white">Суть:</strong> ${s.desc}</p>
+                        
+                        <div class="space-y-4 mb-8 text-sm">
+                            <div><span class="text-emerald font-semibold">Анализируем:</span> <span class="text-text-muted">${s.what}</span></div>
+                            <div><span class="text-emerald font-semibold">На выходе:</span> <span class="text-text-muted">${s.out}</span></div>
+                        </div>
+
+                        <div class="bg-surface/50 p-4 sm:p-5 rounded-xl border border-white/5 flex flex-wrap gap-x-8 gap-y-4 text-sm mt-auto">
+                            <div><span class="text-text-muted block text-xs mb-1">Формат</span><span class="text-white font-medium">${s.format}</span></div>
+                            <div><span class="text-text-muted block text-xs mb-1">Срок</span><span class="text-white font-medium">${s.time}</span></div>
+                            <div><span class="text-text-muted block text-xs mb-1">Ориентир бюджета</span><span class="text-emerald font-bold text-base">${s.price}</span></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            tabBtns.forEach((btn, idx) => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => {
+                        b.classList.remove('active', 'border-l-emerald');
+                    });
+                    btn.classList.add('active');
+                    renderTab(idx);
+                });
+            });
+            if(tabBtns.length > 0) renderTab(0);
+
+            // Accordions
+            document.querySelectorAll('.accordion-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    const content = this.nextElementSibling;
+                    content.classList.toggle('expanded');
+                });
+            });
+
+            // Smart Franchise Calculator
+            const fForm = document.getElementById('franchise-calc');
+            if (fForm) {
+                const fType = document.getElementById('calc-type');
+                const fPre = document.getElementById('calc-pre');
+                const fStrat = document.getElementById('calc-strategy');
+                const fMats = document.querySelectorAll('.calc-materials');
+                const fTotal = document.getElementById('calc-total');
+
+                function formatRubles(num) { return num.toLocaleString('ru-RU') + " ₽"; }
+
+                function calculate() {
+                    let age = ">2";
+                    document.getElementsByName('calc-age').forEach(r => { if(r.checked) age = r.value; });
+                    const type = fType.value;
+                    const pre = parseInt(fPre.value) || 0;
+                    const strat = parseInt(fStrat.value) || 0;
+                    
+                    let matsCost = 0;
+                    fMats.forEach(cb => { if(cb.checked) matsCost += parseInt(cb.value); });
+                    
+                    const addons = pre + strat + matsCost;
+                    let baseText = "";
+
+                    if (type === "other") {
+                        fTotal.textContent = "Обсуждается после аудита";
+                        fTotal.className = "text-xl font-bold text-white tracking-tight mt-2";
+                        return;
+                    }
+
+                    if (age === ">2") {
+                        if (type === "b2c") baseText = "от " + formatRubles(1800000 + addons);
+                        else if (type === "rest" || type === "dark") baseText = formatRubles(2200000 + addons) + " – " + formatRubles(2800000 + addons);
+                        else if (type === "complex") baseText = "от " + formatRubles(2800000 + addons);
+                    } else {
+                        baseText = formatRubles(2600000 + addons) + " – " + formatRubles(3200000 + addons);
+                    }
+
+                    fTotal.textContent = baseText;
+                    fTotal.className = "text-3xl font-black text-emerald tracking-tight drop-shadow-[0_0_10px_rgba(0,200,133,0.3)]";
+                }
+
+                fForm.addEventListener('change', calculate);
+                calculate();
+            }
+
+            const quizForm = document.getElementById('growth-quiz');
+            const quizResultBlock = document.getElementById('quiz-result-block');
+            const quizScoreVal = document.getElementById('quiz-score-val');
+            const quizVerdict = document.getElementById('quiz-verdict');
+            const quizDesc = document.getElementById('quiz-desc');
+            
+            if (quizForm) {
+                const steps = document.querySelectorAll('.quiz-step');
+                const progressText = document.getElementById('quiz-progress-text');
+                const progressBar = document.getElementById('quiz-progress-bar');
+                const prevBtn = document.getElementById('quiz-prev-btn');
+                const nextBtn = document.getElementById('quiz-next-btn');
+                const submitBtn = document.getElementById('quiz-submit-btn');
+                
+                let currentStep = 1;
+                const totalSteps = steps.length;
+
+                function updateQuizUI() {
+                    steps.forEach(step => {
+                        const stepNum = parseInt(step.dataset.step);
+                        // Настраиваем классы для активного, прошедших и будущих шагов
+                        if (stepNum === currentStep) {
+                            step.className = `quiz-step absolute top-0 left-0 w-full glass-panel p-6 sm:p-10 transition-all duration-500 opacity-100 translate-x-0 z-10 pointer-events-auto`;
+                        } else if (stepNum < currentStep) {
+                            step.className = `quiz-step absolute top-0 left-0 w-full glass-panel p-6 sm:p-10 transition-all duration-500 opacity-0 -translate-x-12 z-0 pointer-events-none`;
+                        } else {
+                            step.className = `quiz-step absolute top-0 left-0 w-full glass-panel p-6 sm:p-10 transition-all duration-500 opacity-0 translate-x-12 z-0 pointer-events-none`;
+                        }
+                    });
+
+                    progressText.textContent = `Вопрос ${currentStep} из ${totalSteps}`;
+                    progressBar.style.width = `${(currentStep / totalSteps) * 100}%`;
+
+                    prevBtn.classList.toggle('hidden', currentStep === 1);
+
+                    const currentInputs = document.querySelectorAll(`input[name="q${currentStep}"]`);
+                    let hasAnswer = Array.from(currentInputs).some(i => i.checked);
+
+                    if (currentStep === totalSteps) {
+                        nextBtn.classList.add('hidden');
+                        submitBtn.classList.toggle('hidden', !hasAnswer);
+                    } else {
+                        submitBtn.classList.add('hidden');
+                        nextBtn.classList.toggle('hidden', !hasAnswer);
+                    }
+                }
+
+                // Автоматический переход при выборе ответа
+                quizForm.addEventListener('change', (e) => {
+                    if(e.target.type === 'radio') {
+                        updateQuizUI();
+                        if(currentStep < totalSteps) {
+                            setTimeout(() => {
+                                currentStep++;
+                                updateQuizUI();
+                            }, 400); // Небольшая задержка для плавности
+                        }
+                    }
+                });
+
+                prevBtn.addEventListener('click', () => {
+                    if (currentStep > 1) { currentStep--; updateQuizUI(); }
+                });
+
+                nextBtn.addEventListener('click', () => {
+                    if (currentStep < totalSteps) { currentStep++; updateQuizUI(); }
+                });
+
+                updateQuizUI(); // Инициализация
+
+                quizForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    let totalScore = 0;
+                    const formData = new FormData(quizForm);
+                    
+                    let answered = 0;
+                    for (let value of formData.values()) {
+                        totalScore += parseInt(value);
+                        answered++;
+                    }
+
+                    if (answered < 10) return;
+                    
+                    quizScoreVal.textContent = totalScore;
+                    
+                    if (totalScore <= 35) {
+                        quizVerdict.textContent = "Масштабироваться рано";
+                        quizVerdict.className = "text-2xl sm:text-3xl font-bold mb-4 text-white";
+                        quizDesc.textContent = "Нужна пересборка базы, формата, процессов и экономики. Прежде чем расти или запускать франшизу, необходимо стабилизировать фундамент и устранить зависимость от собственника.";
+                    } else if (totalScore <= 70) {
+                        quizVerdict.textContent = "Можно готовить пилотную модель роста";
+                        quizVerdict.className = "text-2xl sm:text-3xl font-bold mb-4 text-emerald";
+                        quizDesc.textContent = "У вас есть база, но для агрессивного роста пока не хватает системной управляемости. Нужны четкие гипотезы, финансовая модель партнера, roadmap и decision gates.";
+                    } else {
+                        quizVerdict.textContent = "Бизнес потенциально готов к масштабированию";
+                        quizVerdict.className = "text-2xl sm:text-3xl font-bold mb-4 text-emerald drop-shadow-[0_0_10px_rgba(0,200,133,0.5)]";
+                        quizDesc.textContent = "У вас сильный операционный и финансовый фундамент. Можно смело переходить к подготовке партнёрской, региональной или международной экспансии.";
+                    }
+                    
+                    quizResultBlock.classList.remove('hidden');
+                    quizResultBlock.classList.add('active');
+                    
+                    quizForm.querySelectorAll('input').forEach(i => i.disabled = true);
+                    submitBtn.classList.add('hidden');
+                    prevBtn.classList.add('hidden');
+                    
+                    setTimeout(() => {
+                        quizResultBlock.scrollIntoView({behavior: 'smooth', block: 'center'});
+                    }, 100);
+                });
+            }
+
+            // Scroll Reveal Animation
+            const reveals = document.querySelectorAll('.reveal');
+            function checkReveals() {
+                const wh = window.innerHeight;
+                reveals.forEach(r => {
+                    if (r.getBoundingClientRect().top < wh - 50) r.classList.add('active');
+                });
+            }
+            window.addEventListener('scroll', checkReveals);
+            checkReveals();
+
+            // Contact Form
+            const cForm = document.getElementById('contact-form');
+            if (cForm) {
+                cForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    cForm.innerHTML = `
+                        <div class="text-center py-8">
+                            <div class="w-16 h-16 bg-emerald/20 text-emerald rounded-full flex items-center justify-center mx-auto mb-6 shadow-[0_0_20px_rgba(0,200,133,0.3)]">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Спасибо!</h3>
+                            <p class="text-text-muted">Запрос получен. Я свяжусь с вами для назначения стратегической сессии.</p>
+                        </div>
+                    `;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
